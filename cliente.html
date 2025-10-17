@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>We Coffee</title>
+  <meta name="description" content="Cafeteria artesanal com cafés de origem, padaria fresca e experiências sensoriais." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f5f2;
+      --paper:#ffffff;
+      --ink:#1f1e1c;
+      --muted:#6a6156;
+      --accent:#b67c4f;     /* caramelo */
+      --accent-2:#2f3e46;   /* verde escuro */
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:"Urbanist", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height:1.6;
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px; margin:0 auto; padding:0 24px}
+    header{
+      position:sticky; top:0; z-index:20;
+      background:rgba(247,245,242,.8); backdrop-filter:saturate(1.3) blur(8px);
+      border-bottom:1px solid #e7e2dc;
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px; font-weight:700; letter-spacing:.5px;
+    }
+    .brand-logo{
+      width:40px; height:40px; border-radius:50%;
+      background:conic-gradient(from 180deg, #c08b5c, #b67c4f 60%, #8a5a3a);
+      box-shadow:0 6px 14px rgba(182,124,79,.25);
+    }
+    .nav-links{display:flex; gap:20px; flex-wrap:wrap}
+    .nav-links a{padding:8px 12px; border-radius:10px}
+    .nav-links a:hover{background:#eee6de}
+    .cta{
+      background:var(--accent); color:white; border:none; border-radius:12px;
+      padding:10px 16px; font-weight:600; cursor:pointer;
+      box-shadow:0 8px 18px rgba(182,124,79,.25);
+    }
+    .hero{
+      padding:56px 0 24px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, #fff, #fbf9f6);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden; display:grid; grid-template-columns:1.2fr .8fr;
+    }
+    .hero-media{
+      background:
+        radial-gradient(1200px 400px at 20% 0%, rgba(182,124,79,.16), transparent),
+        radial-gradient(800px 300px at 100% 100%, rgba(47,62,70,.12), transparent);
+      padding:28px 28px 0 28px;
+    }
+    .hero-media .headline{
+      font-family:"EB Garamond", serif;
+      font-size:42px; line-height:1.15; margin:4px 0 12px;
+    }
+    .hero-media p{color:var(--muted); margin:0 0 14px}
+    .hero-media .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border:1px solid #eadfd4; border-radius:999px;
+      background:#fff;
+    }
+    .hero-image{
+      background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      min-height:320px;
+    }
+    .section{
+      padding:38px 0;
+    }
+    .card{
+      background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:24px;
+    }
+    .section h2{
+      font-family:"EB Garamond", serif; font-size:32px; margin:0 0 12px;
+    }
+    .section .sub{color:var(--muted); margin:0 0 18px}
+    .grid-2{
+      display:grid; grid-template-columns:1fr 1fr; gap:20px;
+    }
+    .grid-3{
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
+    }
+    .about-block p{margin:0 0 10px}
+    .pill{
+      display:inline-block; padding:6px 10px; border:1px dashed #decfbd; border-radius:10px; color:#7a6f63; font-size:14px;
+      margin:6px 8px 0 0;
+    }
+    .menu-item{
+      border:1px solid #eee3da; border-radius:14px; padding:14px;
+      display:flex; gap:14px; align-items:flex-start; background:#fff;
+    }
+    .menu-item .img{
+      width:68px; height:68px; border-radius:12px; background:#f1ece6; overflow:hidden; flex-shrink:0;
+      background-size:cover; background-position:center;
+    }
+    .menu-item h4{margin:0 0 6px; font-size:18px}
+    .menu-item p{margin:0; color:var(--muted); font-size:14px}
+    .price{margin-left:auto; font-weight:700; color:var(--accent-2)}
+    .address{
+      display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;
+    }
+    .address .map{
+      min-height:240px; border-radius:14px; overflow:hidden; flex:1 1 320px; background:#e8ecef;
+      background:url('https://maps.gstatic.com/tactile/pane/default_geocode-2x.png') center/contain no-repeat;
+      border:1px solid #dde3e8;
+    }
+    .address .details{flex:1 1 300px}
+    .details .row{margin:10px 0; display:flex; gap:10px}
+    .details .row strong{width:120px}
+    .contact-form form{
+      display:grid; gap:12px; grid-template-columns:1fr 1fr;
+    }
+    .contact-form form .full{grid-column:1 / -1}
+    .field{display:flex; flex-direction:column; gap:6px}
+    .field label{font-size:14px; color:var(--muted)}
+    .field input, .field textarea, .field select{
+      border:1px solid #e1d8cf; border-radius:12px; padding:10px 12px; background:#fff; font:inherit;
+    }
+    .field textarea{min-height:120px; resize:vertical}
+    .actions{display:flex; gap:12px; align-items:center}
+    .btn-secondary{
+      background:#eef2f3; color:#223; border:none; border-radius:12px; padding:10px 16px; font-weight:600; cursor:pointer;
+    }
+    footer{
+      margin-top:28px; padding:24px 0; color:#7a6f63; font-size:14px; border-top:1px dashed #e3d9cf;
+    }
+    @media (max-width:960px){
+      .hero-card{grid-template-columns:1fr}
+      .hero-image{min-height:220px}
+      .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .nav{flex-wrap:wrap; gap:10px}
+      .grid-2{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .contact-form form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo"></div>
+        <div>
+          <div style="font-weight:700">Cafeteria Aurora</div>
+          <div style="font-size:12px; color:var(--muted)">Área do Cliente</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="funcionarios.html">Funcionários</a>
+        <a href="#login">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="login" class="section">
+      <div class="container">
+        <h2>👤 Login do Cliente</h2>
+        <p class="sub">Acesse sua conta para acompanhar pedidos, pontos de fidelidade e promoções exclusivas.</p>
+        <div class="card">
+          <form id="clienteForm" onsubmit="event.preventDefault(); validarCliente();">
+            <div class="field">
+              <label for="clienteEmail">E-mail</label>
+              <input id="clienteEmail" type="email" placeholder="seuemail@exemplo.com" required />
+            </div>
+            <div class="field">
+              <label for="clienteSenha">Senha</label>
+              <input id="clienteSenha" type="password" placeholder="********" required />
+            </div>
+            <div class="actions">
+              <button class="cta" type="submit">Entrar</button>
+              <button class="btn-secondary" type="button">Cadastrar-se</button>
+            </div>
+            <p id="clienteMsg" style="margin-top:10px; color:var(--muted)"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área simulada do cliente -->
+    <section id="painelCliente" class="section" style="display:none">
+      <div class="container">
+        <h2>📦 Painel do Cliente</h2>
+        <p class="sub">Bem-vindo! Aqui estão suas informações:</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Meus Pedidos</h3>
+            <p>- Pedido #1023: Latte + Croissant (Em preparo)<br>
+               - Pedido #1019: Espresso + Brownie (Entregue)</p>
+          </div>
+          <div class="card">
+            <h3>Pontos de Fidelidade</h3>
+            <p>Você possui <strong>120 pontos</strong>.<br>
+               Troque por descontos e brindes!</p>
+          </div>
+          <div class="card">
+            <h3>Promoções Ativas</h3>
+            <p>• Café + bolo do dia: R$ 18<br>
+               • 10% off em pedidos acima de R$ 50</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2025 Cafeteria Aurora — Área exclusiva para clientes.
+    </div>
+  </footer>
+
+  <script>
+    function validarCliente(){
+      const email = document.getElementById('clienteEmail').value.trim();
+      const senha = document.getElementById('clienteSenha').value.trim();
+      const msg = document.getElementById('clienteMsg');
+
+      if(email && senha){
+        msg.style.color = "#2fa86f";
+        msg.textContent = "Login realizado com sucesso (simulação).";
+        document.getElementById('login').style.display = "none";
+        document.getElementById('painelCliente').style.display = "block";
+      } else {
+        msg.style.color = "#b04b3f";
+        msg.textContent = "Preencha todos os campos.";
+      }
+    }
+  </script>
+</body>
+</html>

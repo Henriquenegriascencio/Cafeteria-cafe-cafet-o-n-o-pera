@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>We Coffee</title>
+  <meta name="description" content="Cafeteria artesanal com cafés de origem, padaria fresca e experiências sensoriais." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700&family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f5f2;
+      --paper:#ffffff;
+      --ink:#1f1e1c;
+      --muted:#6a6156;
+      --accent:#b67c4f;     /* caramelo */
+      --accent-2:#2f3e46;   /* verde escuro */
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:"Urbanist", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height:1.6;
+    }
+    a{color:var(--accent-2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px; margin:0 auto; padding:0 24px}
+    header{
+      position:sticky; top:0; z-index:20;
+      background:rgba(247,245,242,.8); backdrop-filter:saturate(1.3) blur(8px);
+      border-bottom:1px solid #e7e2dc;
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px; font-weight:700; letter-spacing:.5px;
+    }
+    .brand-logo{
+      width:40px; height:40px; border-radius:50%;
+      background:conic-gradient(from 180deg, #c08b5c, #b67c4f 60%, #8a5a3a);
+      box-shadow:0 6px 14px rgba(182,124,79,.25);
+    }
+    .nav-links{display:flex; gap:20px; flex-wrap:wrap}
+    .nav-links a{padding:8px 12px; border-radius:10px}
+    .nav-links a:hover{background:#eee6de}
+    .cta{
+      background:var(--accent); color:white; border:none; border-radius:12px;
+      padding:10px 16px; font-weight:600; cursor:pointer;
+      box-shadow:0 8px 18px rgba(182,124,79,.25);
+    }
+    .hero{
+      padding:56px 0 24px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, #fff, #fbf9f6);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden; display:grid; grid-template-columns:1.2fr .8fr;
+    }
+    .hero-media{
+      background:
+        radial-gradient(1200px 400px at 20% 0%, rgba(182,124,79,.16), transparent),
+        radial-gradient(800px 300px at 100% 100%, rgba(47,62,70,.12), transparent);
+      padding:28px 28px 0 28px;
+    }
+    .hero-media .headline{
+      font-family:"EB Garamond", serif;
+      font-size:42px; line-height:1.15; margin:4px 0 12px;
+    }
+    .hero-media p{color:var(--muted); margin:0 0 14px}
+    .hero-media .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 12px; border:1px solid #eadfd4; border-radius:999px;
+      background:#fff;
+    }
+    .hero-image{
+      background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+      min-height:320px;
+    }
+    .section{
+      padding:38px 0;
+    }
+    .card{
+      background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow);
+      padding:24px;
+    }
+    .section h2{
+      font-family:"EB Garamond", serif; font-size:32px; margin:0 0 12px;
+    }
+    .section .sub{color:var(--muted); margin:0 0 18px}
+    .grid-2{
+      display:grid; grid-template-columns:1fr 1fr; gap:20px;
+    }
+    .grid-3{
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
+    }
+    .about-block p{margin:0 0 10px}
+    .pill{
+      display:inline-block; padding:6px 10px; border:1px dashed #decfbd; border-radius:10px; color:#7a6f63; font-size:14px;
+      margin:6px 8px 0 0;
+    }
+    .menu-item{
+      border:1px solid #eee3da; border-radius:14px; padding:14px;
+      display:flex; gap:14px; align-items:flex-start; background:#fff;
+    }
+    .menu-item .img{
+      width:68px; height:68px; border-radius:12px; background:#f1ece6; overflow:hidden; flex-shrink:0;
+      background-size:cover; background-position:center;
+    }
+    .menu-item h4{margin:0 0 6px; font-size:18px}
+    .menu-item p{margin:0; color:var(--muted); font-size:14px}
+    .price{margin-left:auto; font-weight:700; color:var(--accent-2)}
+    .address{
+      display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;
+    }
+    .address .map{
+      min-height:240px; border-radius:14px; overflow:hidden; flex:1 1 320px; background:#e8ecef;
+      background:url('https://maps.gstatic.com/tactile/pane/default_geocode-2x.png') center/contain no-repeat;
+      border:1px solid #dde3e8;
+    }
+    .address .details{flex:1 1 300px}
+    .details .row{margin:10px 0; display:flex; gap:10px}
+    .details .row strong{width:120px}
+    .contact-form form{
+      display:grid; gap:12px; grid-template-columns:1fr 1fr;
+    }
+    .contact-form form .full{grid-column:1 / -1}
+    .field{display:flex; flex-direction:column; gap:6px}
+    .field label{font-size:14px; color:var(--muted)}
+    .field input, .field textarea, .field select{
+      border:1px solid #e1d8cf; border-radius:12px; padding:10px 12px; background:#fff; font:inherit;
+    }
+    .field textarea{min-height:120px; resize:vertical}
+    .actions{display:flex; gap:12px; align-items:center}
+    .btn-secondary{
+      background:#eef2f3; color:#223; border:none; border-radius:12px; padding:10px 16px; font-weight:600; cursor:pointer;
+    }
+    footer{
+      margin-top:28px; padding:24px 0; color:#7a6f63; font-size:14px; border-top:1px dashed #e3d9cf;
+    }
+    @media (max-width:960px){
+      .hero-card{grid-template-columns:1fr}
+      .hero-image{min-height:220px}
+      .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .nav{flex-wrap:wrap; gap:10px}
+      .grid-2{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .contact-form form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true"></div>
+        <div>
+          <div style="font-weight:700">Cafeteria Aurora</div>
+          <div style="font-size:12px; color:var(--muted)">Café de origem • Padaria fresca</div>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre-nos">Sobre nós</a>
+        <a href="cardapio.html">Cardápio</a>
+        <a href="#cep">CEP</a>
+        <a href="#contato">Contato</a>
+        <a href="cliente.html">Área do Cliente</a>
+        <a href="funcionarios.html">Área do Funcionário</a>
+      </nav>
+      <button class="cta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})">Reservar mesa</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-media">
+            <span class="badge" title="Aberto hoje">
+              <span style="width:8px;height:8px;border-radius:50%;background:#2fa86f;display:inline-block"></span>
+              Aberto hoje • 8h às 20h
+            </span>
+            <h1 class="headline">Café bem extraído, pão quentinho e uma pausa que vale o seu tempo.</h1>
+            <p>Selecionamos grãos de fazendas brasileiras, tostamos em pequenos lotes e servimos com cuidado. Aqui, cada xícara tem história.</p>
+            <div>
+              <span class="pill">Grãos de origem</span>
+              <span class="pill">Métodos filtrados</span>
+              <span class="pill">Padaria artesanal</span>
+              <span class="pill">Opções veganas</span>
+            </div>
+          </div>
+          <div class="hero-image" role="img" aria-label="Mesa com café filtrado, xícara e croissant"></div>
+        </div>
+      </div>
+    </section>
+      
+    <section id="sobre-nos" class="section">
+      <div class="container">
+        <h2>Sobre nós</h2>
+        <p class="sub">Uma cafeteria de bairro com alma de torrefação e carinho de casa.</p>
+        <div class="grid-2">
+          <div class="card about-block">
+            <h3 style="margin:0 0 10px; font-size:20px">Nossa origem</h3>
+            <p>Nascemos do encontro entre o amor pelo café brasileiro e o desejo de criar um espaço de descanso e troca. Trabalhamos com pequenos produtores e pagamos preços justos, valorizando o terroir e a diversidade de origens.</p>
+            <p>Nosso menu muda com as safras, e cada preparo é feito para destacar doçura, acidez equilibrada e corpo limpo. A gente acredita que café bom é aquele que respeita quem planta, quem torra e quem bebe.</p>
+          </div>
+          <div class="card about-block">
+            <h3 style="margin:0 0 10px; font-size:20px">Como fazemos</h3>
+            <p>Torra leve a média, testes de perfil e água calibrada. Métodos como V60, Kalita e Aeropress convivem com espresso preciso em extrações consistentes.</p>
+            <p>Na padaria, usamos fermentação natural e farinhas selecionadas. Croissants, pães de temporada e bolos de origem compõem um balcão que perfuma o dia.</p>
+          </div>
+    </section>
+
+    <section id="cep" class="section">
+      <div class="container">
+        <h2>CEP</h2>
+        <p class="sub">Estamos no coração de Arapongas, com fácil acesso e estacionamento próximo.</p>
+        <div class="card address">
+          <div class="map" aria-label="Mapa ilustrativo"></div>
+          <div class="details">
+            <div class="row"><strong>Endereço</strong><span>Rua das Araucárias, 123 — Centro, Arapongas, PR</span></div>
+            <div class="row"><strong>CEP</strong><span>86702-000</span></div>
+            <div class="row"><strong>Referências</strong><span>Ao lado da Praça da Igreja Matriz, em frente ao Teatro Municipal.</span></div>
+            <div class="row"><strong>Horários</strong><span>Seg–Sex 8h–20h • Sáb 9h–18h • Dom 9h–14h</span></div>
+
+            <div class="card" style="padding:14px; margin-top:10px; background:#faf7f3">
+              <form id="cepForm" onsubmit="event.preventDefault(); validarCEP();">
+                <div class="field">
+                  <label for="cepInput">Verifique seu CEP para entrega (formato 00000-000)</label>
+                  <input id="cepInput" name="cep" type="text" inputmode="numeric" placeholder="86702-000" maxlength="9" />
+                </div>
+                <div class="actions" style="margin-top:10px">
+                  <button class="cta" type="submit">Checar cobertura</button>
+                  <button class="btn-secondary" type="button" onclick="document.getElementById('cepInput').value=''">Limpar</button>
+                </div>
+                <p id="cepMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="section">
+      <div class="container">
+        <h2>Contato</h2>
+        <p class="sub">Fale com a gente para reservas, encomendas e eventos.</p>
+        <div class="card contact-form">
+          <form id="contactForm" onsubmit="event.preventDefault(); enviarContato();">
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" placeholder="voce@exemplo.com" required />
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone (opcional)</label>
+              <input id="telefone" name="telefone" type="tel" placeholder="(43) 9 9999-9999" />
+            </div>
+            <div class="field">
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto" required>
+                <option value="">Selecione</option>
+                <option>Reserva de mesa</option>
+                <option>Encomenda de padaria</option>
+                <option>Evento no espaço</option>
+                <option>Outros</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Conte mais sobre sua necessidade..." required></textarea>
+            </div>
+            <div class="actions">
+              <button class="cta" type="submit">Enviar</button>
+              <button class="btn-secondary" type="button" onclick="document.getElementById('contactForm').reset()">Limpar</button>
+            </div>
+            <p id="contatoMsg" style="margin:8px 0 0; color:var(--muted)"></p>
+          </form>
+        </div>
+
+        <div class="grid-3" style="margin-top:20px">
+          <div class="card">
+            <h3 style="margin:0 0 10px; font-size:20px">Atendimento</h3>
+            <p><strong>WhatsApp:</strong> (43) 9 9999-9999</p>
+            <p><strong>E-mail:</strong> contato@cafeteriaaurora.com</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px; font-size:20px">Redes</h3>
+            <p><a href="#" aria-label="Instagram">Instagram</a> • <a href="#" aria-label="Facebook">Facebook</a></p>
+            <p><a href="#" aria-label="TikTok">TikTok</a> • <a href="#" aria-label="Maps">Google Maps</a></p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 10px; font-size:20px">Eventos</h3>
+            <p>Mini cursos de métodos filtrados toda 1ª sexta do mês. Capacidade: 18 pessoas. Solicite agenda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>© 2025 Cafeteria Aurora — Feito com café e cuidado.</div>
+        <div>Política de privacidade • Termos</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function limparFormatacaoCEP(v) {
+      return v.replace(/\D/g, "");
+    }
+    function formatarCEP(v) {
+      const p = limparFormatacaoCEP(v).slice(0,8);
+      if (p.length >= 6) return p.slice(0,5) + "-" + p.slice(5);
+      return p;
+    }
+    document.getElementById('cepInput').addEventListener('input', (e)=>{
+      const cursor = e.target.selectionStart;
+      e.target.value = formatarCEP(e.target.value);
+      e.target.setSelectionRange(cursor, cursor);
+    });
+
+    function validarCEP(){
+      const msg = document.getElementById('cepMsg');
+      const raw = document.getElementById('cepInput').value.trim();
+      const num = limparFormatacaoCEP(raw);
+      if(num.length !== 8){
+        msg.style.color = "#b04b3f";
+        msg.textContent = "CEP inválido. Use o formato 00000-000.";
+        return;
+      }
+      // Exemplo de cobertura: toda faixa 86700-000 a 86709-999 (Arapongas)
+      const prefixo = Number(num.slice(0,5));
+      if(prefixo >= 86700 && prefixo <= 86709){
+        msg.style.color = "#2fa86f";
+        msg.textContent = "Cobertura ativa para entregas em Arapongas. Taxa variável conforme bairro.";
+      } else {
+        msg.style.color = "#b07b3f";
+        msg.textContent = "Ainda não entregamos nesse CEP. Consulte retiradas na loja ou fale com o atendimento.";
+      }
+    }
+
+    function enviarContato(){
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const assunto = document.getElementById('assunto').value.trim();
+      const mensagem = document.getElementById('mensagem').value.trim();
+      const el = document.getElementById('contatoMsg');
+
+      if(!nome || !email || !assunto || !mensagem){
+        el.style.color = "#b04b3f";
+        el.textContent = "Preencha todos os campos obrigatórios.";
+        return;
+      }
+      // Mock de envio
+      el.style.color = "#2fa86f";
+      el.textContent = "Mensagem enviada! Vamos responder ainda hoje em horário comercial.";
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>
